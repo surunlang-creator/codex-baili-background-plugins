@@ -7,7 +7,7 @@
 下载安装包可以使用 npm。运行后，签名好的 ZIP 会保存到当前目录。
 
 ```bash
-npx codex-baili-backgroud-plugin-macos@1.0.0
+npx codex-baili-background-plugin-macos@1.0.0
 ```
 
 npm 命令负责校验并导出安装包。解压后再按下方步骤安装 App。
