@@ -1,0 +1,32 @@
+{
+  "name": "codex-background-macos",
+  "version": "1.0.0",
+  "description": "Codex Background for Apple silicon Macs. Export the bundled installation ZIP.",
+  "license": "SEE LICENSE IN NOTICE.md",
+  "bin": {
+    "codex-background-macos": "bin/codex-background.mjs"
+  },
+  "files": [
+    "bin",
+    "release",
+    "build.sh",
+    "NOTICE.md"
+  ],
+  "engines": {
+    "node": ">=22.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/surunlang-creator/codex-background.git"
+  },
+  "keywords": [
+    "macos",
+    "codex",
+    "chatgpt",
+    "wallpaper"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  }
+}
