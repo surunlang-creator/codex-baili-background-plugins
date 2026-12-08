@@ -1,7 +1,7 @@
 {
-  "name": "codex-background-macos",
+  "name": "codex-baili-background-plugin-macos",
   "version": "1.0.0",
-  "description": "Codex Background for Apple silicon Macs. Export the bundled installation ZIP.",
+  "description": "下载并校验 Codex 插件 macOS App（4K 开屏动画、动态壁纸、毛玻璃界面、DSH 推理滑条）。非官方，不改客户端。",
   "license": "SEE LICENSE IN NOTICE.md",
   "bin": {
     "codex-background-macos": "bin/codex-background.mjs"
@@ -17,7 +17,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/surunlang-creator/codex-background.git"
+    "url": "git+https://github.com/surunlang-creator/codex-baili-background-plugins-macos.git"
   },
   "keywords": [
     "macos",
@@ -28,5 +28,9 @@
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",
     "access": "public"
+  },
+  "homepage": "https://github.com/surunlang-creator/codex-baili-background-plugins-macos",
+  "bugs": {
+    "url": "https://github.com/surunlang-creator/codex-baili-background-plugins-macos/issues"
   }
 }
