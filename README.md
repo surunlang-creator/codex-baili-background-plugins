@@ -4,6 +4,8 @@
 >
 > 非官方项目，不修改 ChatGPT 客户端本体，不做任何联网上报。
 
+[![npm](https://img.shields.io/npm/v/codex-baili-background-plugin-macos?color=cb3837&label=npm)](https://www.npmjs.com/package/codex-baili-background-plugin-macos) [![release](https://img.shields.io/github/v/release/surunlang-creator/codex-baili-background-plugins-macos?label=release)](https://github.com/surunlang-creator/codex-baili-background-plugins-macos/releases) [![platform](https://img.shields.io/badge/platform-macOS%2013%2B%20arm64-lightgrey)](https://github.com/surunlang-creator/codex-baili-background-plugins-macos) [![license](https://img.shields.io/badge/license-see%20NOTICE.md-blue)](NOTICE.md)
+
 ![Codex 插件预览](docs/preview.gif)
 
 **版本**：1.3.20（build 1320） · **平台**：Apple 芯片（arm64） · **系统**：macOS 13.0+ · **体积**：安装包 170 MB / 解压后 173 MB
