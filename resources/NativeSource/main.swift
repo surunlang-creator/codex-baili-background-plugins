@@ -14,6 +14,7 @@ import CoreImage
 import ServiceManagement
 
 let defaultMediaPreset = "wynneceles"
+let swordMediaPreset = "wynneceles-sword"
 let defaultWallpaperOpacity = 0.19
 let videoExtensions: Set<String> = ["mp4", "mov", "m4v"]
 
@@ -46,6 +47,13 @@ struct Config: Codable {
         Subtitle(text: "Every answer... is already in my hand.", start: 3.2, end: 7.2),
         Subtitle(text: "All I lack... is your question.", start: 8.65, end: 11.6),
     ]
+    /// 淡紫龙娘拔剑版：剑光从剑格扫到剑尖时淡出，并使用独立字幕时间轴。
+    var swordFadeStartSeconds = 9.4
+    var swordFadeDurationSeconds = 0.95
+    var swordSubtitles: [Subtitle] = [
+        Subtitle(text: "The storm has passed...", start: 5.1, end: 6.6),
+        Subtitle(text: "Now, I'm listening.", start: 7.0, end: 8.3),
+    ]
 
     init() {}
     // 老版本的设置文件缺字段时，用默认值补上，不会整个作废
@@ -67,6 +75,9 @@ struct Config: Codable {
         subtitleFadeSeconds = get(.subtitleFadeSeconds, def.subtitleFadeSeconds)
         subtitleWidthRatio = get(.subtitleWidthRatio, def.subtitleWidthRatio)
         subtitles = get(.subtitles, def.subtitles)
+        swordFadeStartSeconds = get(.swordFadeStartSeconds, def.swordFadeStartSeconds)
+        swordFadeDurationSeconds = get(.swordFadeDurationSeconds, def.swordFadeDurationSeconds)
+        swordSubtitles = get(.swordSubtitles, def.swordSubtitles)
         // 1.0.0 的第二句是 "Now tell me yours."（8.9–11.3s），1.1.0 换了台词和配音；没被用户改过的就跟着换
         if let i = subtitles.firstIndex(where: { $0.text == "Now tell me yours." && $0.start == 8.9 && $0.end == 11.3 }) {
             subtitles[i] = def.subtitles[1]
@@ -76,6 +87,7 @@ struct Config: Codable {
         case playIntro, loopBackground, fadeStartSeconds, fadeDurationSeconds
         case residualAlpha = "wallpaperOpacity"
         case introVolume, showSubtitles, subtitleFadeSeconds, subtitleWidthRatio, subtitles
+        case swordFadeStartSeconds, swordFadeDurationSeconds, swordSubtitles
     }
     private enum Legacy: String, CodingKey { case enabled }
 
@@ -1058,7 +1070,7 @@ final class MediaLibraryWindow: NSWindowController, NSTableViewDataSource, NSTab
 
 func trashImportedVideo(_ key: String, in directory: URL) throws {
     guard key == URL(fileURLWithPath: key).lastPathComponent,
-          !["baili", "wynneceles"].contains(key),
+          !["baili", defaultMediaPreset, swordMediaPreset].contains(key),
           videoExtensions.contains(URL(fileURLWithPath:key).pathExtension.lowercased()) else {
         throw NSError(domain: "BailiMedia", code: 1, userInfo: [NSLocalizedDescriptionKey: "不能删除内置素材或无效路径"])
     }
@@ -1155,6 +1167,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var introAssets: [IntroAsset] {
         let bundled = [
             IntroAsset(key: defaultMediaPreset, title: "淡紫龙娘", url: mediaURL("intro", preset: defaultMediaPreset), isBuiltIn: true),
+            IntroAsset(key: swordMediaPreset, title: "淡紫龙娘 · 拔剑", url: mediaURL("intro", preset: swordMediaPreset), isBuiltIn: true),
             IntroAsset(key: "baili", title: "白璃 · 原版", url: mediaURL("intro", preset: "baili"), isBuiltIn: true),
         ]
         let local = (try? FileManager.default.contentsOfDirectory(
@@ -1173,7 +1186,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func selected(_ role: String) -> String {
         let choice = UserDefaults.standard.string(forKey: "preset." + role) ?? defaultMediaPreset
-        if choice == "baili" || choice == defaultMediaPreset { return choice }
+        if choice == "baili" || choice == defaultMediaPreset || choice == swordMediaPreset { return choice }
         if role == "intro", introAssets.contains(where: { $0.key == choice }) { return choice }
         return defaultMediaPreset
     }
@@ -1181,6 +1194,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func mediaURL(_ role: String, preset: String) -> URL {
         let resources = Bundle.main.resourceURL!
         if preset == defaultMediaPreset { return resources.appendingPathComponent("wynneceles/" + role + ".mp4") }
+        if preset == swordMediaPreset { return resources.appendingPathComponent("wynneceles/" + role + "_sword.mp4") }
         if preset != "baili", role == "intro" { return introFolder.appendingPathComponent(preset) }
         return resources.appendingPathComponent(role == "intro" ? "runtime/startup.mp4" : "runtime/wallpaper.mp4")
     }
@@ -1854,10 +1868,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let t0 = Date()
         var visual = config
         let introSelection = selected("intro")
-        let usesOriginalSubtitles = introSelection == "wynneceles"
+        let usesTarotSubtitles = introSelection == defaultMediaPreset
             || introSelection.lowercased().hasSuffix("白璃_intro.mov")
-        visual.showSubtitles = usesOriginalSubtitles && config.showSubtitles
-        if introSelection != "wynneceles" { visual.fadeStartSeconds = introURL.durationForIntro }
+        let usesSwordSubtitles = introSelection == swordMediaPreset
+        visual.showSubtitles = (usesTarotSubtitles || usesSwordSubtitles) && config.showSubtitles
+        if usesSwordSubtitles {
+            visual.subtitles = config.swordSubtitles
+            visual.fadeStartSeconds = config.swordFadeStartSeconds
+            visual.fadeDurationSeconds = config.swordFadeDurationSeconds
+        } else if introSelection != defaultMediaPreset {
+            visual.fadeStartSeconds = introURL.durationForIntro
+        }
         visual.loopBackground = true
         s = Show(pid: pid, target: target, config: visual, withIntro: withIntro,
                  introURL: introURL, loopURL: loopURL) { [weak self] in
@@ -1888,8 +1909,8 @@ extension URL {
 }
 if CommandLine.arguments.contains("--check-media") {
     let root = Bundle.main.resourceURL!
-    for intro in ["runtime/startup.mp4","wynneceles/intro.mp4"] {
-        for loop in ["runtime/wallpaper.mp4","wynneceles/loop.mp4"] {
+    for intro in ["runtime/startup.mp4","wynneceles/intro.mp4","wynneceles/intro_sword.mp4"] {
+        for loop in ["runtime/wallpaper.mp4","wynneceles/loop.mp4","wynneceles/loop_sword.mp4"] {
             let t = buildTimeline(intro: root.appendingPathComponent(intro), loop: root.appendingPathComponent(loop), repeats: 2)
             guard t.loopStart.seconds > 0, t.asset.duration.seconds > t.loopStart.seconds, !t.asset.tracks(withMediaType:.video).isEmpty else { exit(2) }
             print(intro, loop, t.loopStart.seconds, t.asset.duration.seconds)

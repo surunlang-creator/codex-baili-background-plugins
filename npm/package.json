@@ -1,6 +1,6 @@
 {
   "name": "codex-baili-background-plugin-macos",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "下载并校验 Codex 插件 macOS App（4K 开屏动画、动态壁纸、毛玻璃界面、DSH 推理滑条）。非官方，不改客户端。",
   "license": "SEE LICENSE IN NOTICE.md",
   "bin": {

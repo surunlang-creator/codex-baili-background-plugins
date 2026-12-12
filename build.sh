@@ -6,7 +6,7 @@ output_dir="${1:-$project_dir/dist}"
 mkdir -p "$output_dir"
 output_dir="$(cd "$output_dir" && pwd)"
 app_name='Codex Background.app'
-archive_name='Codex-Background-1.0.0-macos-arm64.zip'
+archive_name='Codex-Background-1.1.0-macos-arm64.zip'
 
 if [[ -e "$output_dir/$app_name" || -e "$output_dir/$archive_name" ]]; then
   print -u2 '输出目录已存在同名产物，请指定另一个输出目录。'

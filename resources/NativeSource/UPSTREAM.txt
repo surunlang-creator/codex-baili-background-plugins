@@ -1,2 +1,3 @@
 Derived from https://github.com/wynneceles/ai-boot-animations/tree/b624d2acecb4f79aeb8493a9945f108778965608/codex
 Modified 2026-11-25: preset catalog, imports, menu, startup integration.
+Sword preset, fade timing and subtitle timeline synchronized from https://github.com/wynneceles/ai-boot-animations/tree/659b1929286da7fe362fd3c93f5e35c8744fb240 on 2026-12-12.

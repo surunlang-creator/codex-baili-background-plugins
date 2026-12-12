@@ -88,9 +88,10 @@ html[data-baili-active] #root :is(pre,[role=dialog]){background-color:var(--bail
   const defaultBackgroundId = 'builtin-wynneceles';
   const bgItems = [
     {id:defaultBackgroundId,name:'淡紫龙娘 · 默认壁纸',kind:'builtin',url:assets.wynneLoop,bytes:0,builtin:true},
+    {id:'builtin-wynneceles-sword',name:'淡紫龙娘 · 拔剑壁纸',kind:'builtin',url:assets.wynneSwordLoop,bytes:0,builtin:true},
     {id:'builtin-baili',name:'白璃 · 原版壁纸',kind:'builtin',url:assets.video,bytes:0,builtin:true},
   ];
-  const musicItems=[]; let currentBg=config.nativePreset==='baili'?1:0,currentMusic=0;
+  const musicItems=[]; let currentBg=config.nativePreset==='baili'?2:config.nativePreset==='wynneceles-sword'?1:0,currentMusic=0;
   const selectionKey='baili-last-work-background-v1';
   let wantedBg=preferences.getItem(selectionKey);
   const known=bgItems.findIndex(x=>x.id===wantedBg);
@@ -765,12 +766,15 @@ export async function buildPayload(root, mediaBridge = null) {
   const config=JSON.parse(configText);
   if(config.wallpaperFile!=='wallpaper.mp4')throw new Error('Expected the dedicated local wallpaper.mp4');
   if(startup.length+video.length+entry.length>23*1024*1024)throw new Error('Combined films exceed the 23 MiB local payload limit');
-  const extra=await readFile(join(root,'../wynneceles/loop.mp4'));
+  const [extra,sword]=await Promise.all([
+    readFile(join(root,'../wynneceles/loop.mp4')),
+    readFile(join(root,'../wynneceles/loop_sword.mp4')),
+  ]);
   config.nativeIntro=process.env.BAILI_NATIVE_INTRO==='1';
   if(mediaBridge)config.mediaBridge=mediaBridge;
   if(config.nativeIntro){if(!mediaBridge){config.uiKey=process.env.BAILI_UI_KEY;config.uiPort=Number(process.env.BAILI_UI_PORT)||0;}const a=Number(process.env.BAILI_UI_ALPHA);if(Number.isFinite(a))config.backgroundStrength=Math.max(0,Math.min(1,a));}
   config.nativePreset=process.env.BAILI_NATIVE_PRESET||'wynneceles';
-  const assets={wynneLoop:'data:video/mp4;base64,'+extra.toString('base64'),startup:'data:video/mp4;base64,'+startup.toString('base64'),video:'data:video/mp4;base64,'+video.toString('base64'),entry:'data:video/mp4;base64,'+entry.toString('base64')};
+  const assets={wynneLoop:'data:video/mp4;base64,'+extra.toString('base64'),wynneSwordLoop:'data:video/mp4;base64,'+sword.toString('base64'),startup:'data:video/mp4;base64,'+startup.toString('base64'),video:'data:video/mp4;base64,'+video.toString('base64'),entry:'data:video/mp4;base64,'+entry.toString('base64')};
   const dsh = await buildDshPayload(root);
   const baili = `(${installSkin.toString()})(window,null,${JSON.stringify(assets)},${JSON.stringify(config)},${mountFilm.toString()},${mountWorkFilms.toString()},${setComposerWallpaperMask.toString()})`;
   return `(() => { const result=${baili}; if(result.installed) result.glow=${dsh}; return result; })()`;

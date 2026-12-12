@@ -1,6 +1,6 @@
 # 动画素材授权 / Animation assets license
 
-`assets/intro.mp4`、`assets/loop.mp4` 和 `docs/preview.jpg`：
+`assets/intro.mp4`、`assets/loop.mp4`、`assets/intro_sword.mp4`、`assets/loop_sword.mp4` 和 `docs/preview.jpg`：
 
 - **分镜、动作与剪辑**由 wynneceles 设计；画面用即梦（Seedance 模型）生成，开场线稿动画为本机渲染。
 - **角色形象**是网上广泛流传的 GPT 拟人形象（淡紫龙娘），并非本仓库作者原创，著作权归原设计者。

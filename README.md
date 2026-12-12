@@ -8,7 +8,7 @@
 
 ![Codex 插件预览](docs/preview.gif)
 
-**版本**：1.3.20（build 1320） · **平台**：Apple 芯片（arm64） · **系统**：macOS 13.0+ · **体积**：安装包 170 MB / 解压后 173 MB
+**版本**：1.1.0（build 110） · **平台**：Apple 芯片（arm64） · **系统**：macOS 13.0+ · **安装包**：约 112 MB
 
 ---
 
@@ -54,7 +54,7 @@
 | 时长 | 16 秒（`durationSeconds` 可改） |
 | 字幕 | 三段式中英双语，`subtitle` 时间轴由 `config.json` 驱动 |
 | 跳过 | 右下角「跳过」按钮（鼠标悬停变为手型指针），或等待自动结束 |
-| 素材 | 内置「淡紫龙娘」「白璃 · 原版」两套；支持导入自选 MP4 / MOV / M4V |
+| 素材 | 内置「淡紫龙娘塔罗」「淡紫龙娘拔剑」「白璃 · 原版」三套；支持导入自选 MP4 / MOV / M4V |
 
 ### 2. 动态壁纸（Wallpaper）
 
@@ -101,14 +101,14 @@ LSUIElement 应用（无 Dock 图标），常驻菜单栏：
 ### 方式一：npm（推荐，带 SHA-256 校验）
 
 ```bash
-npx --yes codex-baili-background-plugin-macos@1.0.0
+npx --yes codex-baili-background-plugin-macos@1.1.0
 ```
 
-运行后会在**当前目录**生成签名好的 `Codex-baili-backgroud-Plugin-macos-1.0.0-arm64.zip`，并已完成校验。解压：
+运行后会在**当前目录**生成签名好的 `Codex-Background-1.1.0-macos-arm64.zip`，并已完成校验。解压：
 
 ```bash
-unzip Codex-baili-backgroud-Plugin-macos-1.0.0-arm64.zip
-mv "Codex 插件.app" ~/Applications/
+unzip Codex-Background-1.1.0-macos-arm64.zip
+mv "Codex Background.app" ~/Applications/
 ```
 
 ### 方式二：直接下载
@@ -139,6 +139,8 @@ mv "Codex 插件.app" ~/Applications/
 | 菜单栏月亮图标 | 背景强度、输入框不透明度、后台运行、素材库、退出 |
 | GPT「素材库 → 下次开场动画」 | 选择/导入/删除开场动画 |
 | `⌘Q` 退出 ChatGPT | 同时关闭调试端口（注入随之失效） |
+
+内置素材包括淡紫龙娘塔罗、淡紫龙娘拔剑和白璃原版。剑系开场带两句英文花体字幕，三套内置素材均受删除保护；导入的视频仍可右键移到废纸篓。默认开场动画和动态壁纸继续使用淡紫龙娘塔罗系列，壁纸默认不透明度为 19%。输入框选择白色底色并设为 100% 不透明时，输入框区域显示纯白。
 
 ---
 
@@ -269,7 +271,7 @@ NOTICE.md         # 第三方声明
 如需发布到 npm：
 
 ```bash
-npm/pack.sh dist/Codex-baili-backgroud-Plugin-macos-1.0.0-arm64.zip ./npm-out
+npm/pack.sh dist/Codex-Background-1.1.0-macos-arm64.zip ./npm-out
 ```
 
 ---
